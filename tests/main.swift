@@ -67,5 +67,14 @@ for f in ["main.swift", "Pairing.swift", "scrollfix.m"] {
         check(en[key]?.isEmpty == false, "translation for \(key.prefix(40))")
     }
 }
+// Picture options
+for best in [false, true] { for usb in [false, true] { for smooth in [false, true] {
+    let dex = pictureOptions(dex: true, usb: usb, best: best, smooth: smooth), phone = pictureOptions(dex: false, usb: usb, best: best, smooth: smooth)
+    check(dex.filter { $0.hasPrefix("--new-display=") }.count == 1, "one desktop size")
+    check(!phone.contains { $0.hasPrefix("--new-display") }, "no desktop in phone mode")
+    check(Set(dex.map { $0.split(separator: "=")[0] }).count == dex.count, "no option twice")
+    if best { check(!phone.contains { $0.hasPrefix("--max-size") }, "best quality keeps full size") }
+} } }
+
 print("\(passed) passed, \(failed) failed")
 exit(failed == 0 ? 0 : 1)

@@ -22,6 +22,7 @@
 | **الكتابة من الماك** | لوحة مفاتيح الماك تكتب على الهاتف بالعربية والإنجليزية | انقر داخل النافذة واكتب |
 | **إطفاء شاشة الهاتف** | تبقى شاشة الهاتف مطفأة والعرض مستمر على الماك | شريط القوائم ← «أطفئ شاشة الهاتف أثناء العرض» |
 | **عرض أنعم** | يقلل التقطيع عبر الواي فاي مقابل تأخير بسيط جدًا | مفعّل تلقائيًا، وتغيّره من شريط القوائم |
+| **أعلى جودة للفيديو** | صورة أدق وبيانات أكثر لمشاهدة الفيديو، وDeX بدقة 2560×1600. السلك أفضل لها بكثير | شريط القوائم ← «أعلى جودة للفيديو» |
 | **التنقل بإصبعين** | سحبة أفقية على لوحة اللمس تقلب صفحة واحدة، كأنك تلمس الهاتف | اسحب بإصبعين يمينًا أو يسارًا |
 
 #### نقل الملفات
@@ -42,7 +43,7 @@
 - **مباشر بين جهازيك:** لا خادم ولا حساب ولا إعلانات.
 
 #### ما لا يفعله
-لا ينقل الإشعارات ولا المكالمات، ولا يعمل مع iPhone.
+قد تظهر شاشة سوداء في تطبيقات الأفلام المحمية مثل Netflix، لأنها تمنع عرض الشاشة. لا ينقل الإشعارات ولا المكالمات، ولا يعمل مع iPhone.
 
 ### المتطلبات
 - ماك بمعالج Apple، وmacOS 14 أو أحدث.
@@ -92,6 +93,7 @@ Your Android phone's screen on your Mac, with drag-and-drop files both ways. Fre
 | **Type from the Mac** | The Mac's keyboard types on the phone, in Arabic and English | Click in the window and type |
 | **Phone screen off** | The phone's own screen stays dark while the Mac shows it | Menu bar → Turn the phone's screen off while mirroring |
 | **Smoother picture** | Less stutter over Wi-Fi for a very small delay | On by default; change it in the menu bar |
+| **Best video quality** | A finer picture with more data for watching video, with DeX at 2560×1600. Far better over a cable | Menu bar → Best video quality |
 | **Two-finger swipes** | One sideways swipe turns one page, as if you touched the phone | Swipe left or right with two fingers |
 
 #### Files
@@ -112,7 +114,7 @@ The first long press selects the file and the second lifts it. Any file type wor
 - **Directly between your devices:** no server, account or ads.
 
 #### What it does not do
-It does not carry notifications or calls, and does not work with iPhone.
+Protected film apps such as Netflix may show black, because they forbid mirroring. It does not carry notifications or calls, and does not work with iPhone.
 
 ### Requirements
 A Mac with Apple silicon and macOS 14 or later, and Android 13 or later. Nothing else to install.

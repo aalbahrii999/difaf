@@ -3,7 +3,7 @@ set -e
 cd "${0:A:h}"
 APP="build/Difaf.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/icon.iconset
-swiftc -O -swift-version 5 -target arm64-apple-macos14 main.swift Parsing.swift Pairing.swift -o "$APP/Contents/MacOS/Difaf"
+swiftc -O -swift-version 5 -target arm64-apple-macos14 main.swift Picture.swift Parsing.swift Pairing.swift -o "$APP/Contents/MacOS/Difaf"
 swiftc -swift-version 5 icon.swift -o build/mkicon && build/mkicon build/icon.iconset
 clang -O2 -fobjc-arc -dynamiclib -arch arm64 -mmacosx-version-min=14.0 -framework AppKit scrollfix.m -o "$APP/Contents/Resources/scrollfix.dylib"
 codesign --force --sign - "$APP/Contents/Resources/scrollfix.dylib"
@@ -20,8 +20,8 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>Difaf</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.1.2</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>0.1.3</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSLocalNetworkUsageDescription</key><string>To find your phone and show its screen.</string>

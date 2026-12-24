@@ -3,5 +3,5 @@
 set -e
 cd "${0:A:h}/.."
 mkdir -p tests/build
-swiftc -swift-version 5 -o tests/build/run tests/main.swift mac/Parsing.swift
+swiftc -swift-version 5 -o tests/build/run tests/main.swift mac/Parsing.swift mac/Picture.swift
 tests/build/run "$PWD"

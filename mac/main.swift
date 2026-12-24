@@ -6,7 +6,6 @@ import ServiceManagement
 var serial: String { serialNumber(UserDefaults.standard.string(forKey: "service")) ?? UserDefaults.standard.string(forKey: "usbSerial") ?? "" }
 /// Interface text. The Arabic original is the key; English is in en.lproj.
 func t(_ s: String) -> String { NSLocalizedString(s, comment: "") }
-let smoothBufferMs = 25
 /// Where adb and scrcpy are: inside the app when it ships with them, otherwise Homebrew's folder.
 let bin: String = ProcessInfo.processInfo.environment["GM_BIN"]
     ?? [Bundle.main.bundlePath + "/Contents/Resources/scrcpy/", "/opt/homebrew/bin/", "/usr/local/bin/"].first { FileManager.default.isExecutableFile(atPath: $0 + "scrcpy") }
@@ -241,6 +240,7 @@ final class App: NSObject, NSApplicationDelegate, NetServiceBrowserDelegate, Net
     let phoneItem = NSMenuItem(title: t("شاشة الهاتف"), action: #selector(choosePhone), keyEquivalent: "")
     let dexItem = NSMenuItem(title: t("سطح المكتب DeX"), action: #selector(chooseDex), keyEquivalent: "")
     let smoothItem = NSMenuItem(title: t("عرض أنعم عبر الواي فاي"), action: #selector(toggleSmooth), keyEquivalent: "")
+    let bestItem = NSMenuItem(title: t("أعلى جودة للفيديو (يُفضّل السلك)"), action: #selector(toggleBest), keyEquivalent: "")
     let darkItem = NSMenuItem(title: t("أطفئ شاشة الهاتف أثناء العرض"), action: #selector(toggleDark), keyEquivalent: "")
     var restarting = false        // the window is being reopened with a changed option
     let flipItem = NSMenuItem(title: t("السحب الأفقي يتبع الأصابع"), action: #selector(toggleFlip), keyEquivalent: "")
@@ -481,12 +481,9 @@ final class App: NSObject, NSApplicationDelegate, NetServiceBrowserDelegate, Net
         p.arguments = ["-s", addr, "--window-title", dex ? "Difaf Desktop" : "Difaf", "--keyboard=uhid",
                        "--push-target=\(Receiver.fromMac)/"]
         // A second, computer-sized display: the phone shows its desktop there. On closing, its apps move to the phone.
-        if dex { p.arguments! += ["--new-display=1920x1200/200", "--no-vd-destroy-content", "--display-ime-policy=local"] }
-        // Measured on a weak link: at scrcpy's default 8 Mbit/s frames sometimes queue for 0.4 s, at this they do not.
-        // The desktop keeps its full size, since its text is small.
-        if !usb { p.arguments! += ["--max-fps=60"] + (dex ? ["--video-bit-rate=6M"] : ["--video-bit-rate=4M", "--max-size=1600"]) }
-        // Wi-Fi delivers frames unevenly; a short buffer evens them out at the cost of that much delay.
-        if !usb && UserDefaults.standard.bool(forKey: "smooth") { p.arguments!.append("--video-buffer=\(smoothBufferMs)") }
+        if dex { p.arguments! += ["--no-vd-destroy-content", "--display-ime-policy=local"] }
+        p.arguments! += pictureOptions(dex: dex, usb: usb, best: UserDefaults.standard.bool(forKey: "bestPicture"),
+                                       smooth: UserDefaults.standard.bool(forKey: "smooth"))
         // keep-active simulates activity, so the phone does not lock and its own timeout setting is untouched.
         if UserDefaults.standard.bool(forKey: "phoneScreenOff") { p.arguments!.append("--turn-screen-off") }
         if dex || UserDefaults.standard.bool(forKey: "phoneScreenOff") { p.arguments!.append("--keep-active") }
@@ -621,6 +618,9 @@ final class App: NSObject, NSApplicationDelegate, NetServiceBrowserDelegate, Net
         smoothItem.target = self
         smoothItem.state = UserDefaults.standard.bool(forKey: "smooth") ? .on : .off
         m.addItem(smoothItem)
+        bestItem.target = self
+        bestItem.state = UserDefaults.standard.bool(forKey: "bestPicture") ? .on : .off
+        m.addItem(bestItem)
         darkItem.target = self
         darkItem.state = UserDefaults.standard.bool(forKey: "phoneScreenOff") ? .on : .off
         m.addItem(darkItem)
@@ -662,6 +662,7 @@ final class App: NSObject, NSApplicationDelegate, NetServiceBrowserDelegate, Net
     }
 
     @objc func toggleDark() { toggle(darkItem, "phoneScreenOff") }
+    @objc func toggleBest() { toggle(bestItem, "bestPicture") }
     @objc func toggleSmooth() { toggle(smoothItem, "smooth") }
 
     func toggle(_ item: NSMenuItem, _ key: String) {
