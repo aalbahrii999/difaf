@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-label="Dragging a file from the phone to the Mac">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0B4F6C"/></marker></defs>
+<rect x="8" y="8" width="664" height="314" rx="16" fill="#E8F4F3" stroke="#17A398"/>
+<text x="545" y="44" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#14161F">Mac desktop</text>
+<rect x="36" y="62" width="350" height="236" rx="12" fill="#FFFFFF" stroke="#0B4F6C" stroke-width="1.5"/>
+<text x="165" y="90" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#14161F">Difaf window</text>
+<rect x="80" y="140" width="84" height="64" rx="8" fill="#0B4F6C"/><text x="122" y="178" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">File</text>
+<text x="140" y="232" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="13" font-weight="400" fill="#3A4152">1. Long-press twice</text>
+<line x1="172" y1="172" x2="290" y2="172" stroke="#0B4F6C" stroke-width="2" marker-end="url(#a)"/><text x="231" y="160" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="13" font-weight="400" fill="#3A4152">2. Drag</text>
+<rect x="300" y="63" width="85" height="234" fill="#0B7A75"/><text x="342" y="160" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Drop</text><text x="342" y="182" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">here</text><text x="342" y="204" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">for Mac</text>
+<line x1="394" y1="172" x2="494" y2="172" stroke="#0B4F6C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/><text x="444" y="160" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="13" font-weight="400" fill="#3A4152">3. It arrives</text>
+<rect x="503" y="140" width="84" height="64" rx="8" fill="#0B4F6C"/><text x="545" y="178" font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">File</text>
+</svg>

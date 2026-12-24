@@ -12,12 +12,37 @@
 
 > **نسخة تجريبية 0.1.** جُرّبت الفكرة على Galaxy S24 فقط، وقد لا يعمل بعضها على هواتف أخرى.
 
-### المزايا
-- عرض شاشة الهاتف والتحكم بها، عبر الواي فاي أو السلك.
-- الكتابة بلوحة مفاتيح الماك، بالعربية والإنجليزية.
-- سطح مكتب DeX في نافذة، على أجهزة سامسونج التي تدعمه.
-- إرسال الملفات إلى الماك من قائمة المشاركة أو بالسحب إلى حافة النافذة.
-- سحب الملفات من الماك إلى الهاتف.
+### شرح الميزات
+
+#### العرض والتحكم
+| الميزة | ماذا تفعل؟ | كيف تستخدمها؟ |
+|---|---|---|
+| **شاشة الهاتف** | تعرض هاتفك في نافذة، وتتحكم به بالماوس ولوحة اللمس | افتح ضفاف ثم اضغط زره على الهاتف، أو وصّل السلك |
+| **سطح المكتب DeX** | يعرض الهاتف كشاشة كمبيوتر بنوافذ. لأجهزة سامسونج التي تدعمه | أيقونة ضفاف في شريط القوائم ← «سطح المكتب DeX» |
+| **الكتابة من الماك** | لوحة مفاتيح الماك تكتب على الهاتف بالعربية والإنجليزية | انقر داخل النافذة واكتب |
+| **إطفاء شاشة الهاتف** | تبقى شاشة الهاتف مطفأة والعرض مستمر على الماك | شريط القوائم ← «أطفئ شاشة الهاتف أثناء العرض» |
+| **عرض أنعم** | يقلل التقطيع عبر الواي فاي مقابل تأخير بسيط جدًا | مفعّل تلقائيًا، وتغيّره من شريط القوائم |
+| **التنقل بإصبعين** | سحبة أفقية على لوحة اللمس تقلب صفحة واحدة، كأنك تلمس الهاتف | اسحب بإصبعين يمينًا أو يسارًا |
+
+#### نقل الملفات
+| الاتجاه | الطريقة | أين يصل؟ |
+|---|---|---|
+| الهاتف ← الماك | مشاركة ← «إرسال إلى الماك» ← «إرسال» | سطح مكتب الماك، مع صوت تنبيه |
+| الهاتف ← الماك | السحب إلى حافة النافذة، كما في الرسم | سطح مكتب الماك، مع صوت تنبيه |
+| الماك ← الهاتف | أفلت الملف على نافذة ضفاف | مجلد Download/Mac، مع بطاقة فيها زر «فتح المجلد» |
+
+<img src="docs/drag-ar.svg" width="680" alt="اضغط مطولًا على الملف مرتين، ثم اسحبه إلى الشريط عند حافة النافذة فيصل إلى سطح مكتب الماك">
+
+الضغطة المطولة الأولى تحدد الملف، والثانية ترفعه لتسحبه. تُنقل كل أنواع الملفات، وعدة ملفات معًا. المجلد الكامل يحتاج إلى ضغطه في ملف ZIP أولًا. إذا لم يسمح تطبيق بالسحب، فاستخدم زر المشاركة.
+
+#### الراحة والأمان
+- **زر واحد على الهاتف:** يبدأ العرض ويوقفه، ويمكن وضعه في الإعدادات السريعة.
+- **فتح تلقائي:** يمكن أن يعمل ضفاف مع تشغيل الماك، من شريط القوائم.
+- **يسألك أولًا:** قبل إرسال ملف من قائمة المشاركة، وقبل تثبيت APK، وقبل ربط هاتف موصول بالسلك.
+- **مباشر بين جهازيك:** لا خادم ولا حساب ولا إعلانات.
+
+#### ما لا يفعله
+لا ينقل الإشعارات ولا المكالمات، ولا يعمل مع iPhone.
 
 ### المتطلبات
 - ماك بمعالج Apple، وmacOS 14 أو أحدث.
@@ -40,11 +65,6 @@
 3. افتح ضفاف على الماك، واختر على الهاتف «إقران الجهاز برمز QR»، وصوّر الرمز.
 4. وافق على تثبيت تطبيق الهاتف إذا أردت زر العرض ونقل الملفات.
 
-### نقل الملفات
-- **من الهاتف:** مشاركة ← «إرسال إلى الماك». يصل الملف إلى سطح المكتب.
-- **بالسحب:** حدد الملف بضغطة مطولة، ثم اضغط عليه مطولًا مرة ثانية واسحبه إلى حافة النافذة.
-- **من الماك:** أفلت الملف على النافذة. يُحفظ في Download/Mac.
-
 ### حل المشكلات
 - **الماك متصل بنقطة اتصال الهاتف:** استخدم السلك. أندرويد لا يشغّل التصحيح اللاسلكي إلا إذا كان الهاتف متصلًا بشبكة واي فاي.
 - **لا يظهر الهاتف:** تأكد أن الجهازين على شبكة واحدة، وأوقف التصحيح اللاسلكي ثم شغّله.
@@ -62,12 +82,37 @@ Your Android phone's screen on your Mac, with drag-and-drop files both ways. Fre
 
 ![Pairing screen](docs/pairing.png)
 
-### Features
-- See and control the phone over Wi-Fi or a cable.
-- Type with the Mac's keyboard, in Arabic and English.
-- Samsung DeX desktop in a window, on phones that support it.
-- Send files to the Mac from the share sheet, or by dragging them to the window's edge.
-- Drop files from the Mac onto the phone.
+### Features explained
+
+#### Screen and control
+| Feature | What it does | How to use it |
+|---|---|---|
+| **Phone screen** | Shows your phone in a window you control with the mouse and trackpad | Open Difaf and tap its button on the phone, or connect the cable |
+| **DeX desktop** | Shows the phone as a computer desktop with windows, on Samsung phones that support it | Difaf in the menu bar → Desktop (DeX) |
+| **Type from the Mac** | The Mac's keyboard types on the phone, in Arabic and English | Click in the window and type |
+| **Phone screen off** | The phone's own screen stays dark while the Mac shows it | Menu bar → Turn the phone's screen off while mirroring |
+| **Smoother picture** | Less stutter over Wi-Fi for a very small delay | On by default; change it in the menu bar |
+| **Two-finger swipes** | One sideways swipe turns one page, as if you touched the phone | Swipe left or right with two fingers |
+
+#### Files
+| Direction | How | Where it goes |
+|---|---|---|
+| Phone → Mac | Share → Send to Mac → Send | The Mac's Desktop, with a sound |
+| Phone → Mac | Drag it to the window's edge, as drawn below | The Mac's Desktop, with a sound |
+| Mac → phone | Drop the file on the Difaf window | Download/Mac, with a card that opens the folder |
+
+<img src="docs/drag-en.svg" width="680" alt="Long-press the file twice, then drag it to the strip at the window's edge and it arrives on the Mac desktop">
+
+The first long press selects the file and the second lifts it. Any file type works, and several at once. Zip a whole folder first. If an app does not allow dragging, use Share.
+
+#### Convenience and safety
+- **One button on the phone** starts and stops mirroring, and can sit in Quick Settings.
+- **Open at login** can be turned on in the menu bar.
+- **It asks first** before sending from the share sheet, installing an APK, or using a phone on the cable.
+- **Directly between your devices:** no server, account or ads.
+
+#### What it does not do
+It does not carry notifications or calls, and does not work with iPhone.
 
 ### Requirements
 A Mac with Apple silicon and macOS 14 or later, and Android 13 or later. Nothing else to install.
