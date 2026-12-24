@@ -2,7 +2,11 @@
 # Makes the files for a GitHub release in dist/. The phone app must be signed with the release key.
 set -e
 cd "${0:A:h}"
-[ -n "$DIFAF_KEYSTORE" ] || [ -n "$DIFAF_DEV" ] || { echo "Set DIFAF_KEYSTORE and DIFAF_KEYSTORE_PASS, or DIFAF_DEV=1 for a test package."; exit 1; }
+K="${DIFAF_KEY_DIR:-$HOME/Difaf-Key}/difaf-release.jks"
+if [ -z "$DIFAF_DEV" ] && [ -z "$DIFAF_KEYSTORE" ] && [ -f "$K" ]; then
+  export DIFAF_KEYSTORE="$K" DIFAF_KEYSTORE_PASS="$(security find-generic-password -s "${DIFAF_KEY_ITEM:-difaf-release-key}" -w)"
+fi
+[ -n "$DIFAF_KEYSTORE" ] || [ -n "$DIFAF_DEV" ] || { echo "Run android/make-key.sh first, or set DIFAF_DEV=1 for a test package."; exit 1; }
 V=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)
 tests/run.sh
 android/build.sh

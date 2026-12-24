@@ -24,6 +24,16 @@
 - أندرويد 13 أو أحدث.
 - لا يحتاج إلى أدوات إضافية، فكل شيء داخل التطبيق.
 
+### التحميل والفتح لأول مرة
+1. من صفحة [الإصدارات](../../releases) حمّل ملف `mac-arm64.zip` وافتحه، ثم انقل «ضفاف» إلى مجلد التطبيقات.
+2. افتحه. سيمنعه الماك لأن التطبيق غير موثّق لدى Apple.
+3. افتح إعدادات النظام ← الخصوصية والأمن، وانزل إلى رسالة ضفاف، واضغط «فتح على أي حال». يحدث هذا مرة واحدة.
+4. لا تحتاج إلى تحميل ملف الأندرويد، فالماك يعرض تثبيته بعد الربط.
+
+افتح التطبيق بهذه الطريقة فقط إذا حمّلته من هذه الصفحة.
+
+> **لم يُجرَّب بعد:** الربط برمز QR، والإغلاق التلقائي للتصحيح اللاسلكي. إذا لم يعمل الرمز، فاربط بالسلك: شغّل «تصحيح أخطاء USB» من خيارات المطور.
+
 ### أول تشغيل
 1. على الهاتف: الإعدادات ← حول الهاتف ← معلومات البرنامج، واضغط «رقم الإصدار» 7 مرات. يختلف المكان بين الهواتف.
 2. افتح خيارات المطور، ثم «تصحيح الأخطاء اللاسلكي»، وشغّله.
@@ -61,6 +71,16 @@ Your Android phone's screen on your Mac, with drag-and-drop files both ways. Fre
 
 ### Requirements
 A Mac with Apple silicon and macOS 14 or later, and Android 13 or later. Nothing else to install.
+
+### Download and first opening
+1. From [Releases](../../releases) download the `mac-arm64.zip` file, open it, and move Difaf to Applications.
+2. Open it. macOS will block it, because the app is not notarised by Apple.
+3. Go to System Settings → Privacy & Security, scroll to the message about Difaf, and click Open Anyway. This happens once.
+4. You do not need the Android file: the Mac offers to install it after pairing.
+
+Open it this way only if you downloaded it from this page.
+
+> **Not tried yet:** QR pairing, and switching wireless debugging off by itself. If the code does not work, pair by cable: turn on USB debugging in Developer options.
 
 ### First run
 1. On the phone, open Settings → About phone → Software information and tap Build number 7 times. The place differs between phones.
