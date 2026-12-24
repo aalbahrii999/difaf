@@ -22,7 +22,13 @@ check(usbState(in: head + "ABCD\tdevice\n", serial: "ABC") == nil, "another phon
 
 // File names from the phone
 for ok in ["صورة 1.png", "a b (2).pdf", "x"] { check(isSafeName(ok), "allow \(ok)") }
-for bad in ["", ".zshrc", "../x", "a/b", "a'b", "a\"b", "a`b", "$(x)", "a\\b", "a\nb", String(repeating: "a", count: 256)] { check(!isSafeName(bad), "refuse \(bad.debugDescription)") }
+let shot = "\u{200F}لقطة الشاشة 1448-07-12 في 3.22.17\u{00A0}م.png"    // as Arabic macOS names a screenshot
+check(isSafeName(shot), "allow a direction mark")
+check(desktopName(shot) == "لقطة الشاشة 1448-07-12 في 3.22.17\u{00A0}م.png", "saved without the mark")
+check(desktopName("photo\u{202E}gnp.app") == "photognp.app", "no disguised extension")
+check(desktopName("می\u{200C}خواهم.txt") == "می\u{200C}خواهم.txt", "joiners stay")
+check(desktopName("\u{200F}.zshrc") == "file" && desktopName("\u{200F}") == "file", "nothing hidden behind a mark")
+for bad in ["a\u{0}b", "a\tb", "", ".zshrc", "../x", "a/b", "a'b", "a\"b", "a`b", "$(x)", "a\\b", "a\nb", String(repeating: "a", count: 256)] { check(!isSafeName(bad), "refuse \(bad.debugDescription)") }
 
 // Quoting, checked against a real shell
 for s in ["it's", "$(touch /tmp/x)", "`id`", "a\"b\\c", "'; echo no; '", "سلام"] {

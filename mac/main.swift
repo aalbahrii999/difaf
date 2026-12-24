@@ -167,8 +167,14 @@ final class Receiver {
 
     private func take(_ name: String) {
         // The name goes into a path and a shell command, so accept only what the phone app produces.
-        guard isSafeName(name),
-              busy.insert(name).inserted else { return }
+        guard isSafeName(name) else {
+            if !name.isEmpty, busy.insert(name).inserted {
+                note("refused a file name")
+                DispatchQueue.main.async { self.onProblem(t("اسم الملف فيه رموز لا يقبلها ضفاف. غيّر اسمه على الهاتف وأرسله من جديد.")) }
+            }
+            return
+        }
+        guard busy.insert(name).inserted else { return }
         let fm = FileManager.default
         let tmp = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let remote = "\(Receiver.phoneDir)/outbox/\(name)"
@@ -185,7 +191,7 @@ final class Receiver {
             var marked = tmp, values = URLResourceValues()
             values.quarantineProperties = [kLSQuarantineAgentNameKey as String: "Difaf", kLSQuarantineTypeKey as String: kLSQuarantineTypeOtherDownload as String]
             try marked.setResourceValues(values)
-            var dest = desktop.appendingPathComponent(name)
+            var dest = desktop.appendingPathComponent(desktopName(name))
             let ext = dest.pathExtension, base = dest.deletingPathExtension().lastPathComponent
             var n = 2
             while fm.fileExists(atPath: dest.path) {

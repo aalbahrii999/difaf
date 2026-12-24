@@ -56,7 +56,19 @@ func pushedNames(_ log: String) -> [String] {
 /// A name from the phone becomes a path on the Mac and part of a shell command on the phone.
 func isSafeName(_ name: String) -> Bool {
     !name.isEmpty && name.utf8.count <= 255 && !name.hasPrefix(".")
-        && name.rangeOfCharacter(from: CharacterSet(charactersIn: "/\\'\"`$").union(.controlCharacters)) == nil
+        && name.rangeOfCharacter(from: CharacterSet(charactersIn: "/\\'\"`$")) == nil
+        // Control characters only. CharacterSet.controlCharacters would also refuse the invisible direction
+        // marks that Arabic macOS puts in screenshot names.
+        && !name.unicodeScalars.contains { $0.properties.generalCategory == .control }
+}
+
+/// The name to save under: without invisible direction marks, which can also disguise a file's real extension.
+func desktopName(_ name: String) -> String {
+    let joiners: Set<UInt32> = [0x200C, 0x200D]    // these two belong to the text itself
+    var out = String.UnicodeScalarView()
+    for u in name.unicodeScalars where u.properties.generalCategory != .format || joiners.contains(u.value) { out.append(u) }
+    let clean = String(out)
+    return isSafeName(clean) ? clean : "file"
 }
 
 func shellQuoted(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
