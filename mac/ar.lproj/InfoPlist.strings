@@ -1,0 +1,4 @@
+CFBundleDisplayName = "ضفاف";
+CFBundleName = "ضفاف";
+NSLocalNetworkUsageDescription = "للعثور على هاتفك وعرض شاشته.";
+NSDesktopFolderUsageDescription = "لحفظ الملفات التي ترسلها من هاتفك على سطح المكتب.";

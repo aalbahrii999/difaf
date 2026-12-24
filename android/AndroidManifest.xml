@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.difaf" android:versionCode="1" android:versionName="0.1">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+    <!-- Granted once over adb. Used only to switch wireless debugging on and off. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <!-- Only to show whether the phone is on Wi-Fi. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- The strip that takes files dragged towards the Mac. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <application android:label="@string/app" android:icon="@mipmap/icon" android:allowBackup="false" android:supportsRtl="true" android:theme="@style/App">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".MirrorTile" android:exported="true" android:label="@string/app" android:icon="@drawable/tile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+        <activity android:name=".SendActivity" android:exported="true" android:label="@string/send" android:theme="@style/Clear" android:excludeFromRecents="true" android:noHistory="false">
+            <intent-filter android:label="@string/send">
+                <action android:name="android.intent.action.SEND"/>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name=".AutoOff" android:exported="false"/>
+        <!-- DUMP is held by adb's shell, so only the Mac (or the system) can start this. -->
+        <service android:name=".DropService" android:exported="true" android:permission="android.permission.DUMP" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Receives files dragged to the connected Mac"/>
+        </service>
+    </application>
+</manifest>

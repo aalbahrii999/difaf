@@ -1,0 +1,95 @@
+<div align="center"><img src="docs/icon.png" width="128" alt="ضفاف Difaf">
+
+# ضفاف · Difaf
+
+[العربية](#العربية) · [English](#english)</div>
+
+<div dir="rtl">
+
+## العربية
+
+شاشة هاتفك الأندرويد على الماك، مع نقل الملفات بالسحب في الاتجاهين. مجاني ومفتوح المصدر، ولا يستخدم أي خادم.
+
+> **نسخة تجريبية 0.1.** جُرّبت الفكرة على Galaxy S24 فقط، وقد لا يعمل بعضها على هواتف أخرى.
+
+### المزايا
+- عرض شاشة الهاتف والتحكم بها، عبر الواي فاي أو السلك.
+- الكتابة بلوحة مفاتيح الماك، بالعربية والإنجليزية.
+- سطح مكتب DeX في نافذة، على أجهزة سامسونج التي تدعمه.
+- إرسال الملفات إلى الماك من قائمة المشاركة أو بالسحب إلى حافة النافذة.
+- سحب الملفات من الماك إلى الهاتف.
+
+### المتطلبات
+- ماك بمعالج Apple، وmacOS 14 أو أحدث.
+- أندرويد 13 أو أحدث.
+- لا يحتاج إلى أدوات إضافية، فكل شيء داخل التطبيق.
+
+### أول تشغيل
+1. على الهاتف: الإعدادات ← حول الهاتف ← معلومات البرنامج، واضغط «رقم الإصدار» 7 مرات. يختلف المكان بين الهواتف.
+2. افتح خيارات المطور، ثم «تصحيح الأخطاء اللاسلكي»، وشغّله.
+3. افتح ضفاف على الماك، واختر على الهاتف «إقران الجهاز برمز QR»، وصوّر الرمز.
+4. وافق على تثبيت تطبيق الهاتف إذا أردت زر العرض ونقل الملفات.
+
+### نقل الملفات
+- **من الهاتف:** مشاركة ← «إرسال إلى الماك». يصل الملف إلى سطح المكتب.
+- **بالسحب:** حدد الملف بضغطة مطولة، ثم اضغط عليه مطولًا مرة ثانية واسحبه إلى حافة النافذة.
+- **من الماك:** أفلت الملف على النافذة. يُحفظ في Download/Mac.
+
+### حل المشكلات
+- **الماك متصل بنقطة اتصال الهاتف:** استخدم السلك. أندرويد لا يشغّل التصحيح اللاسلكي إلا إذا كان الهاتف متصلًا بشبكة واي فاي.
+- **لا يظهر الهاتف:** تأكد أن الجهازين على شبكة واحدة، وأوقف التصحيح اللاسلكي ثم شغّله.
+- **الماك يمنع البحث:** إعدادات النظام ← الخصوصية والأمن ← الشبكة المحلية.
+
+اقرأ [صفحة الأمان والخصوصية](SECURITY.md) قبل الاستخدام.
+
+</div>
+
+## English
+
+Your Android phone's screen on your Mac, with drag-and-drop files both ways. Free, open source, no server.
+
+> **Preview 0.1.** The idea has been tried on a Galaxy S24 only. Parts of it may not work on other phones.
+
+![Pairing screen](docs/pairing.png)
+
+### Features
+- See and control the phone over Wi-Fi or a cable.
+- Type with the Mac's keyboard, in Arabic and English.
+- Samsung DeX desktop in a window, on phones that support it.
+- Send files to the Mac from the share sheet, or by dragging them to the window's edge.
+- Drop files from the Mac onto the phone.
+
+### Requirements
+A Mac with Apple silicon and macOS 14 or later, and Android 13 or later. Nothing else to install.
+
+### First run
+1. On the phone, open Settings → About phone → Software information and tap Build number 7 times. The place differs between phones.
+2. In Developer options, turn on Wireless debugging.
+3. Open Difaf on the Mac. On the phone choose Pair device with QR code and scan the code.
+4. Agree to install the phone app if you want the mirroring button and file transfer.
+
+**Using the phone's own hotspot?** Connect the cable. Android starts wireless debugging only while the phone is joined to a Wi-Fi network.
+
+Read [Security and privacy](SECURITY.md) before you use it.
+
+## Build · البناء
+
+Needs the Xcode command line tools, a JDK, and Android SDK platform 36 with build-tools 36.0.0.
+
+```bash
+android/build.sh
+```
+
+```bash
+mac/build.sh
+```
+
+```bash
+tests/run.sh
+```
+
+## Credits · شكر
+
+The picture and control come from [scrcpy](https://github.com/Genymobile/scrcpy) by Romain Vimont and Genymobile (Apache 2.0). Difaf is not affiliated with them, Google, Samsung or Apple. Android, Galaxy, DeX and Mac are trademarks of their owners.
+
+Licence: [Apache 2.0](LICENSE). Software from others in the Mac download: [licenses](licenses/README.md).

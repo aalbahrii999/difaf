@@ -1,0 +1,8 @@
+build/
+*.jks
+*.keystore
+*.p12
+.DS_Store
+tests/build/
+mac/vendor/
+dist/
