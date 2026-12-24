@@ -6,7 +6,7 @@ import ServiceManagement
 var serial: String { serialNumber(UserDefaults.standard.string(forKey: "service")) ?? UserDefaults.standard.string(forKey: "usbSerial") ?? "" }
 /// Interface text. The Arabic original is the key; English is in en.lproj.
 func t(_ s: String) -> String { NSLocalizedString(s, comment: "") }
-let smoothBufferMs = 45
+let smoothBufferMs = 25
 /// Where adb and scrcpy are: inside the app when it ships with them, otherwise Homebrew's folder.
 let bin: String = ProcessInfo.processInfo.environment["GM_BIN"]
     ?? [Bundle.main.bundlePath + "/Contents/Resources/scrcpy/", "/opt/homebrew/bin/", "/usr/local/bin/"].first { FileManager.default.isExecutableFile(atPath: $0 + "scrcpy") }
@@ -482,6 +482,9 @@ final class App: NSObject, NSApplicationDelegate, NetServiceBrowserDelegate, Net
                        "--push-target=\(Receiver.fromMac)/"]
         // A second, computer-sized display: the phone shows its desktop there. On closing, its apps move to the phone.
         if dex { p.arguments! += ["--new-display=1920x1200/200", "--no-vd-destroy-content", "--display-ime-policy=local"] }
+        // Measured on a weak link: at scrcpy's default 8 Mbit/s frames sometimes queue for 0.4 s, at this they do not.
+        // The desktop keeps its full size, since its text is small.
+        if !usb { p.arguments! += ["--max-fps=60"] + (dex ? ["--video-bit-rate=6M"] : ["--video-bit-rate=4M", "--max-size=1600"]) }
         // Wi-Fi delivers frames unevenly; a short buffer evens them out at the cost of that much delay.
         if !usb && UserDefaults.standard.bool(forKey: "smooth") { p.arguments!.append("--video-buffer=\(smoothBufferMs)") }
         // keep-active simulates activity, so the phone does not lock and its own timeout setting is untouched.
